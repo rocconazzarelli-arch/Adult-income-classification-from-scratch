@@ -1,66 +1,58 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.svg"><img src="docs/cover-light.svg" alt="The accuracy of one neural network over 100 epochs, trained with RMSProp, AdaGrad and SGD with momentum" width="100%"></picture>
+
 # Adult Income Classification from Scratch
 
-A comparison of two supervised-learning approaches on the UCI Adult dataset:
+Can a census form tell whether a person earns more than 50,000 dollars a year? This project answers with a neural
+network written by hand, down to the optimisers, and compares it with a k-nearest neighbours pipeline on the
+UCI Adult dataset (32,561 people).
 
-- a fully connected neural network implemented with JAX and trained with several first-order optimizers;
-- a scikit-learn k-nearest neighbors pipeline with preprocessing and cross-validated model selection.
+The animation replays the training saved in the notebook: one network, three ways to learn. In every block, the lit
+dots are the share of validation cases it gets right at that epoch.
 
-## Results from the saved runs
+## Results
 
-| Model | Main result |
-| --- | ---: |
-| Neural network — RMSProp | 85.38% test accuracy |
-| Neural network — AdaGrad | 85.15% test accuracy |
-| Neural network — SGD with momentum | 84.37% test accuracy |
-| k-NN | 84.37% test accuracy |
-| k-NN | 0.893 ROC-AUC |
+Accuracy on 6,513 people never seen during training:
 
-The k-NN classification report shows weaker recall for the minority `>50K` class. This is an important limitation of accuracy alone and motivates class-aware evaluation.
+| Model | Test accuracy |
+|---|---:|
+| Neural network, RMSProp | **85.4%** |
+| Neural network, AdaGrad | 85.2% |
+| Neural network, SGD with momentum | 84.4% |
+| k-nearest neighbours (k = 17) | 84.4%, ROC-AUC 0.893 |
+| Always answering "up to $50K" | 75.9% |
 
-## What is implemented
+The three optimisers start very differently and end within one point of each other. The last row is there for
+perspective: three people in four earn less than the threshold, so accuracy alone flatters every model.
 
-### Neural network
+### Who gets missed
 
-- mixed numerical and categorical preprocessing;
-- train/validation/test separation;
-- dense architecture and loss functions implemented with JAX;
-- manual training loops;
-- RMSProp, AdaGrad, and SGD with momentum;
-- hyperparameter search and learning-curve comparison.
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/missed-dark.svg"><img src="docs/missed-light.svg" alt="Dots showing the test set: 92 percent of people earning up to 50 thousand dollars are recognised, against 61 percent of those earning more" width="100%"></picture>
 
-### k-nearest neighbors
+The same 84.4% of the k-nearest neighbours model, split by class. It recognises 92% of the people below the threshold
+and only 61% of those above it.
 
-- `ColumnTransformer` preprocessing pipeline;
-- scaling and one-hot encoding;
-- stratified cross-validation;
-- grid search over neighbors, distance metrics, and weighting;
-- confusion matrix, ROC, precision–recall, and learning curves.
+## What is written by hand
 
-## Run locally
+[`01_ann_from_scratch.ipynb`](notebooks/01_ann_from_scratch.ipynb) uses JAX only for arrays and gradients:
+
+- Glorot initialisation, a 105 → 256 → 512 → 256 → 2 network with `tanh` layers, cross-entropy and accuracy;
+- RMSProp, AdaGrad and SGD with momentum, each with its own training loop on mini-batches;
+- a grid search over layers, batch size, learning rate and decay, and the learning curves of the three optimisers.
+
+[`02_knn_pipeline.ipynb`](notebooks/02_knn_pipeline.ipynb) uses scikit-learn: scaling and one-hot encoding in one
+pipeline, stratified cross-validation, a grid search over neighbours, distance and weighting, then confusion matrix,
+ROC, precision-recall and learning curves.
+
+## Run it
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 jupyter lab
 ```
 
-The notebooks download the public UCI Adult dataset when a local CSV is not provided.
-
-## Repository structure
-
-```text
-.
-├── notebooks/
-│   ├── 01_ann_from_scratch.ipynb
-│   └── 02_knn_pipeline.ipynb
-├── .gitignore
-├── README.md
-└── requirements.txt
-```
+The notebooks download the public UCI Adult dataset when no local CSV is found.
 
 ## Author
 
-Rocco Nazzarelli
-
-M.Sc. Computer Science and Engineering – Artificial Intelligence, Politecnico di Milano
+Rocco Nazzarelli, MSc student in Computer Science and Engineering (Artificial Intelligence) at Politecnico di Milano.
