@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.svg"><img src="docs/cover-light.svg" alt="The accuracy of one neural network over 100 epochs, trained with RMSProp, AdaGrad and SGD with momentum" width="100%"></picture>
+<img src="docs/cover.svg" alt="The accuracy of one neural network over 100 epochs, trained with RMSProp, AdaGrad and SGD with momentum" width="100%">
 
 # Adult Income Classification from Scratch
 
@@ -26,14 +26,14 @@ perspective: three people in four earn less than the threshold, so accuracy alon
 
 ### Who gets missed
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/missed-dark.svg"><img src="docs/missed-light.svg" alt="Dots showing the test set: 92 percent of people earning up to 50 thousand dollars are recognised, against 61 percent of those earning more" width="100%"></picture>
+<img src="docs/missed.svg" alt="Dots showing the test set: 92 percent of people earning up to 50 thousand dollars are recognised, against 61 percent of those earning more" width="100%">
 
 The same 84.4% of the k-nearest neighbours model, split by class. It recognises 92% of the people below the threshold
 and only 61% of those above it.
 
 ## Three ways to learn
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/descent-dark.svg"><img src="docs/descent-light.svg" alt="Contour lines of a valley with three paths to the bottom: Momentum overshoots and swings back, AdaGrad takes shorter and shorter steps, RMSProp keeps an even stride" width="100%"></picture>
+<img src="docs/film.svg" alt="A cost surface over two weights, with a ball that rolls down along minus the gradient. Seen from above the surface becomes a map of contour lines, where Momentum, AdaGrad and RMSProp take three different paths to the same minimum" width="100%">
 
 The same three update rules as the notebook, here on a valley with only two weights so that their paths can be seen.
 
