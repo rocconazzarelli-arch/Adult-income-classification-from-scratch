@@ -31,6 +31,12 @@ perspective: three people in four earn less than the threshold, so accuracy alon
 The same 84.4% of the k-nearest neighbours model, split by class. It recognises 92% of the people below the threshold
 and only 61% of those above it.
 
+## Three ways to learn
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/descent-dark.svg"><img src="docs/descent-light.svg" alt="Contour lines of a valley with three paths to the bottom: Momentum overshoots and swings back, AdaGrad takes shorter and shorter steps, RMSProp keeps an even stride" width="100%"></picture>
+
+The same three update rules as the notebook, here on a valley with only two weights so that their paths can be seen.
+
 ## What is written by hand
 
 [`01_ann_from_scratch.ipynb`](notebooks/01_ann_from_scratch.ipynb) uses JAX only for arrays and gradients:
